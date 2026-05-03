@@ -1,0 +1,74 @@
+<html lang="en">
+      <div class="card">
+        <h3>Item 1</h3>
+        <p>₹500</p>
+        <button onclick="addToCart('Item 1',500)">Add to Cart</button>
+      </div>
+      <div class="card">
+        <h3>Item 2</h3>
+        <p>₹800</p>
+        <button onclick="addToCart('Item 2',800)">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="payment">
+    <h2>Payment</h2>
+    <p>Total: ₹<span id="total">0</span></p>
+    <button onclick="checkout()">Pay Now</button>
+    <p id="paymentMsg"></p>
+  </section>
+
+  <section id="admin">
+    <h2>Admin Login</h2>
+    <input type="password" id="adminPass" placeholder="Enter password">
+    <button onclick="loginAdmin()">Login</button>
+
+    <div id="adminPanel">
+      <h3>Admin Panel</h3>
+      <p>Add new product (demo only)</p>
+      <input id="newItem" placeholder="Item name">
+      <input id="newPrice" placeholder="Price">
+      <button onclick="addItem()">Add Item</button>
+      <ul id="adminList"></ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>© 2026 Your Business</p>
+</footer>
+
+<script>
+let total = 0;
+
+function addToCart(name, price){
+  total += price;
+  document.getElementById('total').innerText = total;
+}
+
+function checkout(){
+  document.getElementById('paymentMsg').innerText = 'Payment simulated (integrate Razorpay/Stripe)';
+}
+
+function loginAdmin(){
+  const pass = document.getElementById('adminPass').value;
+  if(pass === 'Joker29'){
+    document.getElementById('adminPanel').style.display = 'block';
+  } else {
+    alert('Wrong password');
+  }
+}
+
+function addItem(){
+  const name = document.getElementById('newItem').value;
+  const price = document.getElementById('newPrice').value;
+  const li = document.createElement('li');
+  li.innerText = name + ' - ₹' + price;
+  document.getElementById('adminList').appendChild(li);
+}
+</script>
+
+</body>
+</html>
